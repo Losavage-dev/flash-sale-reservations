@@ -32,10 +32,21 @@ alembic upgrade head
 
 ## Тесты
 
+**Рекомендуется (Windows):**
+
+```powershell
+.\scripts\run-tests.ps1
+```
+
+Или вручную:
+
 ```bash
 docker compose up -d postgres redis
-pytest -v
+docker compose --profile test build test
+docker compose --profile test run --rm test
 ```
+
+Локальный `pytest -v` на Windows может падать из‑за конфликта портов Postgres на `localhost`. API при этом работает через Docker-сеть.
 
 ## Примеры
 

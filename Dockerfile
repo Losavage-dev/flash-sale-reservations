@@ -9,6 +9,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 COPY pyproject.toml README.md ./
 COPY app ./app
+COPY tests ./tests
 COPY alembic ./alembic
 COPY alembic.ini ./
 

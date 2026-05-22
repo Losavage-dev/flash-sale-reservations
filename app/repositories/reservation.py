@@ -30,6 +30,7 @@ class ReservationRepository:
         try:
             await self._session.flush()
         except IntegrityError as exc:
+            await self._session.rollback()
             raise ConflictError(
                 "ACTIVE_RESERVATION_EXISTS",
                 "User already has an active reservation for this product",
